@@ -1,0 +1,19 @@
+{
+  "case_id": "G-P011",
+  "input": "<<PAGE 1>>\n<机构名已脱敏>县第二人民医院 检验报告单\n标本类型: 静脉血\n白细胞计数 10^9/L 12.40 3.5-9.5\n诊断编码: A01001\n诊断意见: 血常规未见明显异常\n",
+  "expected_verdict": "pass",
+  "expected_basis": "医保发〔2019〕55号附件 §1–§3",
+  "is_negative": false,
+  "negative_kind": "",
+  "source_ref": "人工标注-县级医院脱敏样本",
+  "expected_citation": {
+    "page": 1,
+    "block_type": "text"
+  },
+  "expected_fields": [
+    {
+      "name": "外院结论",
+      "value": "血常规未见明显异常"
+    }
+  ]
+}

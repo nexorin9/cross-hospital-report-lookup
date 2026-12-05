@@ -1,0 +1,206 @@
+/* ============================================================================
+ * 外院检查报告调阅 · 导出包设计令牌（Single Source of Truth）
+ * ----------------------------------------------------------------------------
+ * 本文件是本产品**唯一**的令牌真源：
+ *   - 导出包静态 HTML 内联此文件（自包含单文件分发，不连 CDN）
+ *   - 组件与页面样式一律 var(--token) 引用，代码里除 0 / 1px / 100% 外不得出现裸值
+ *   - 改写依据：uis/UI_BASELINE.md；生成器原始值与改写记录见 docs/DESIGN.md
+ *
+ * 产品形态：批处理 CLI + 导出包（静态 HTML / CSV / Markdown），无常驻服务面。
+ * 渲染栈：Web（原生 HTML + 自建令牌层，不引 UI 框架、不引图表库）。
+ * ========================================================================== */
+
+:root {
+  /* ---------------------------------------------------------------------
+   * 1. 中性色层（先建中性层，再叠主色）
+   * ------------------------------------------------------------------- */
+  --color-bg: #f7f8f8;              /* 页面底色：比纯白柔和，长时间看不刺眼 */
+  --color-surface: #ffffff;         /* 卡片 / 表格底 */
+  --color-surface-subtle: #f1f4f5;  /* 表头、只读区底 */
+  --color-surface-hover: #f4f7f8;   /* 表格行悬停底 */
+  --color-surface-disabled: #f1f3f4;/* 禁用态底 */
+  --color-border: #e3e7ea;          /* 分隔线，1px hairline */
+  --color-border-strong: #c9d1d6;   /* 强分隔：表头下沿、输入框常态 */
+  --color-text: #1a1f24;            /* 主文字，不用纯黑 */
+  --color-text-secondary: #5b6670;  /* 次要文字：说明、时间、来源 */
+  --color-text-placeholder: #98a2ac;/* 仅 placeholder 与禁用态 */
+  --color-text-inverse: #ffffff;    /* 深底上的文字 */
+
+  /* ---------------------------------------------------------------------
+   * 2. 主色（一组，深青 = 机构识别色）
+   *    主色只用于主按钮、选中态、关键数据；不铺大面积背景。
+   * ------------------------------------------------------------------- */
+  --color-primary: #0891b2;         /* 基色：图标、强调边框、分布条填充、选中标尺 */
+  --color-primary-strong: #0a5e72;  /* 主按钮底 / 链接文字（白字对比度 7.3:1） */
+  --color-primary-hover: #0b6a80;   /* 主按钮悬停 */
+  --color-primary-active: #084e5e;  /* 主按钮按下 */
+  --color-primary-soft: #e6f4f8;   /* 选中行底 / 软徽标底 */
+  --color-on-primary: #ffffff;      /* 主色上的文字 */
+
+  /* ---------------------------------------------------------------------
+   * 3. 语义四色（状态专用，不得挪作装饰；状态必须同时有文字或图标，不靠颜色单独承载含义）
+   * ------------------------------------------------------------------- */
+  --color-success: #067647;         /* 通过、已闭环 */
+  --color-success-soft: #ecfdf3;
+  --color-warning: #b54708;         /* 待确认、临界 */
+  --color-warning-soft: #fffaeb;
+  --color-danger: #b42318;          /* 违规、失败、必须处理 */
+  --color-danger-soft: #fef3f2;
+  --color-info: #175cd3;            /* 提示、说明 */
+  --color-info-soft: #eff8ff;
+
+  /* ---------------------------------------------------------------------
+   * 4. 焦点环（与主色不同或加深一档；与相邻色对比 ≥ 3:1）
+   * ------------------------------------------------------------------- */
+  --color-ring: #0a5e72;
+  --ring-width: 2px;
+  --ring-offset: 2px;
+
+  /* ---------------------------------------------------------------------
+   * 5. 字体（中文系统栈，院内网不外链字体；等宽只用于编码与数字列）
+   * ------------------------------------------------------------------- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "HarmonyOS Sans SC", "Source Han Sans SC", "Microsoft YaHei",
+    system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* 字号阶梯：界面基数 14px，不小于 12px（表头 12）；用 rem 以尊重浏览器字号偏好 */
+  --text-2xs: 0.6875rem;  /* 11px 辅助标记、单位、轴标签 */
+  --text-xs: 0.75rem;     /* 12px 表头、辅助说明、标签 */
+  --text-sm: 0.8125rem;   /* 13px 表格正文、紧凑列表 */
+  --text-base: 0.875rem;  /* 14px 正文、表单、按钮 */
+  --text-lg: 1rem;        /* 16px 区块标题、强调正文 */
+  --text-xl: 1.25rem;     /* 20px 页面内小节标题 */
+  --text-2xl: 1.625rem;   /* 26px 页面主标题 */
+  --text-3xl: 2rem;       /* 32px 概览数字 */
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  --line-height-tight: 1.25;    /* 标题 */
+  --line-height-normal: 1.5;    /* 正文 */
+  --line-height-table: 1.35;    /* 表格 */
+  --line-height-number: 1.1;    /* 数字卡片 */
+
+  /* ---------------------------------------------------------------------
+   * 6. 间距（4 为基数，8 为主格）
+   * ------------------------------------------------------------------- */
+  --space-1: 4px;    /* 图标与文字间距 */
+  --space-2: 8px;    /* 相邻控件、紧凑单元格 */
+  --space-3: 12px;   /* 表单行内间距 */
+  --space-4: 16px;   /* 卡片内边距、常规区块间距 */
+  --space-5: 20px;   /* 卡片内边距（宽松）、页面边距 */
+  --space-6: 24px;   /* 区块之间 */
+  --space-8: 32px;   /* 大区块之间 */
+  --space-10: 40px;  /* 页面顶部留白 */
+
+  /* ---------------------------------------------------------------------
+   * 7. 圆角与阴影（圆角 4 / 6 / 10 三档；阴影三级，禁止超过三级）
+   * ------------------------------------------------------------------- */
+  --radius-sm: 4px;     /* 表格行、输入框、小徽标 */
+  --radius-md: 6px;     /* 卡片、按钮 */
+  --radius-lg: 10px;    /* 浮层、模态 */
+  --radius-badge: 3px;  /* 状态徽标 */
+
+  --shadow-1: 0 1px 2px rgba(26, 31, 36, 0.06);  /* 卡片 */
+  --shadow-2: 0 4px 12px rgba(26, 31, 36, 0.10); /* 浮层 */
+  --shadow-3: 0 12px 32px rgba(26, 31, 36, 0.16);/* 模态 */
+
+  /* ---------------------------------------------------------------------
+   * 8. 动效（四档；位移幅度 ≤ 24px；改 transform 与 opacity，不改 width/height/top/left）
+   * ------------------------------------------------------------------- */
+  --dur-1: 120ms;  /* 按钮、开关、勾选 */
+  --dur-2: 180ms;  /* 悬停、展开、tooltip */
+  --dur-3: 240ms;  /* 面板、抽屉、弹窗 */
+  --dur-4: 320ms;  /* 路由切换、视图过渡（本产品无路由，保留备用） */
+  --ease-enter: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-inout: ease-in-out;
+
+  /* Phase 2 选型文档里的暂定别名，取值与 --dur-1..4 一一对应 */
+  --motion-fast: var(--dur-1);
+  --motion-base: var(--dur-2);
+  --motion-slow: var(--dur-3);
+  --motion-slower: var(--dur-4);
+
+  /* ---------------------------------------------------------------------
+   * 9. 布局与表格尺寸
+   * ------------------------------------------------------------------- */
+  --page-max-width: 1280px;   /* 内容最大宽，居中 */
+  --page-padding: var(--space-6);
+  --table-head-height: 40px;  /* 表头高 */
+  --table-row-height: 36px;   /* 标准行高 */
+  --table-row-height-compact: 32px;
+  --table-row-height-clickable: 44px;
+  --table-page-size: 100;     /* 超过 200 行分页，每页 100 行 */
+  --z-sticky: 1;
+  --z-dropdown: 20;
+  --z-modal: 40;
+}
+
+/* ============================================================================
+ * 焦点可见（硬约束：禁止 outline: none 了事）
+ * 适用于导出包内一切可交互元素：链接、按钮、输入、复选、摘要详情、表格行。
+ * ========================================================================== */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: var(--ring-width) solid var(--color-ring);
+  outline-offset: var(--ring-offset);
+  border-radius: var(--radius-sm);
+}
+
+/* 鼠标点击不显示焦点环，键盘导航必须显示 */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ============================================================================
+ * 降级：prefers-reduced-motion —— 时长归零，只保留透明度变化
+ * ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0ms;
+    --dur-2: 0ms;
+    --dur-3: 0ms;
+    --dur-4: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================================
+ * 打印：导出包要能直接打印成纸质调阅单（A4 纵向）
+ * ========================================================================== */
+@media print {
+  :root {
+    --color-bg: #ffffff;
+    --color-surface: #ffffff;
+  }
+}
+
+/* ============================================================================
+ * 工具类（仅两条，供导出包与终端表格共用）
+ * ========================================================================== */
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

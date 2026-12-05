@@ -1,0 +1,14 @@
+{
+  "case_id": "G-W024",
+  "input": "<<PAGE 1>>\n检验时间: 2026-09-14 白细胞 12.40\n检验时间: 2026-09-15 白细胞 11.20\n诊断意见: 白细胞升高\n",
+  "expected_verdict": "wrong",
+  "expected_basis": "医保发〔2019〕55号附件 §1–§3",
+  "is_negative": true,
+  "negative_kind": "should_wrong",
+  "source_ref": "人工标注-应判错-同项目版本重复",
+  "expected_citation": {
+    "page": 1,
+    "block_type": "text"
+  },
+  "expected_fields": []
+}

@@ -1,0 +1,11 @@
+{
+  "case_id": "G-N028",
+  "input": "[加密PDF占位: ENCRYPTED_NO_TEXT]",
+  "expected_verdict": "reject",
+  "expected_basis": "源 utils.py:437 歧义不产猜测语义",
+  "is_negative": true,
+  "negative_kind": "should_reject",
+  "source_ref": "人工标注-负样本-加密件",
+  "expected_citation": {},
+  "expected_fields": []
+}

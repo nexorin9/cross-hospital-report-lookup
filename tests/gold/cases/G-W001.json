@@ -1,0 +1,14 @@
+{
+  "case_id": "G-W001",
+  "input": "<<PAGE 1>>\n白细胞计数 12.40 ↑ 3.5-9.5\n诊断意见: 各项指标均在正常范围\n",
+  "expected_verdict": "wrong",
+  "expected_basis": "医保发〔2019〕55号附件 §1–§3",
+  "is_negative": true,
+  "negative_kind": "should_wrong",
+  "source_ref": "人工标注-应判错-结论与明细不一致",
+  "expected_citation": {
+    "page": 1,
+    "block_type": "text"
+  },
+  "expected_fields": []
+}

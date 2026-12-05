@@ -1,0 +1,19 @@
+{
+  "case_id": "G-P027",
+  "input": "<<PAGE 1>>\nLIS_EXPORT_SHEET\n项目名称\t结果\t单位\t参考区间\n白细胞计数\t12.40\t10^9/L\t3.5-9.5\n诊断编码\tG07.6\t\t\n诊断意见: 血常规未见明显异常\n",
+  "expected_verdict": "pass",
+  "expected_basis": "医保发〔2019〕55号附件 §1–§3",
+  "is_negative": false,
+  "negative_kind": "",
+  "source_ref": "人工标注-Excel导出脱敏样本",
+  "expected_citation": {
+    "page": 1,
+    "block_type": "text"
+  },
+  "expected_fields": [
+    {
+      "name": "外院结论",
+      "value": "血常规未见明显异常"
+    }
+  ]
+}

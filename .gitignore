@@ -1,0 +1,36 @@
+# 凭据与本地环境
+.env
+.env.local
+.venv/
+venv/
+
+# 依赖与构建产物
+node_modules/
+target/
+dist/
+build/
+coverage/
+.next/
+*.egg-info/
+
+# 运行时产物（跑批输出、解析缓存、水位、待重试队列）
+out/
+.state/
+data/
+logs/
+*.log
+*.tmp
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.pytest_*/
+.mypy_cache/
+.ruff_cache/
+
+# round 元数据（不属于产品仓库）
+score.json
+
+# 系统文件
+.DS_Store

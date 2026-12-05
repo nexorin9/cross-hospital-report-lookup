@@ -1,0 +1,10 @@
+外院检查报告调阅 · 跑批汇总
+  输入目录      : tests/fixtures
+  文件总数      : 3
+  成功 / 失败 / 跳过 / 拒判 : 2 / 0 / 0 / 1
+  抽取字段行数  : 3
+  耗时          : 0.000 秒
+  字段表        : out/fields.csv
+  调阅包(Markdown): out/调阅包.md
+  汇总          : out/summary.json
+  [rejected] 外院影像报告_扫描件.pdf — no_text_layer PDF 无文本层（仅图像，需 OCR 或人工补录）

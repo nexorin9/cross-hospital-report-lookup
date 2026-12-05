@@ -1,0 +1,14 @@
+{
+  "case_id": "G-M005",
+  "input": "<<PAGE 1>>\n诊断意见: 双肺纹理增多\n",
+  "expected_verdict": "pass",
+  "expected_basis": "医保发〔2019〕55号附件 §1–§3",
+  "is_negative": false,
+  "negative_kind": "",
+  "source_ref": "人工标注-多模态-结论模态",
+  "expected_citation": {
+    "page": 1,
+    "block_type": "text"
+  },
+  "expected_fields": []
+}

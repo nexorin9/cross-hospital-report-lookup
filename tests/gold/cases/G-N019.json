@@ -1,0 +1,11 @@
+{
+  "case_id": "G-N019",
+  "input": "<<PAGE 1>>\n项目名称\t结果\n白细胞计数\t12.40\n",
+  "expected_verdict": "reject",
+  "expected_basis": "医保发〔2019〕55号附件 §1–§3",
+  "is_negative": true,
+  "negative_kind": "should_reject",
+  "source_ref": "人工标注-负样本-缺列-无参考区间",
+  "expected_citation": {},
+  "expected_fields": []
+}

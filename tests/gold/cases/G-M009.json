@@ -1,0 +1,14 @@
+{
+  "case_id": "G-M009",
+  "input": "<<PAGE 1>>\n<<IMAGE 超声截图: 胆囊壁毛糙>>\n",
+  "expected_verdict": "reject",
+  "expected_basis": "医保发〔2019〕55号附件 §1–§3",
+  "is_negative": true,
+  "negative_kind": "should_reject",
+  "source_ref": "人工标注-多模态-图像占位模态",
+  "expected_citation": {
+    "page": 1,
+    "block_type": "image"
+  },
+  "expected_fields": []
+}

@@ -1,0 +1,11 @@
+{
+  "case_id": "G-N012",
+  "input": "[PDF无文本层扫描件占位: XX医院影像报告]",
+  "expected_verdict": "reject",
+  "expected_basis": "源 utils.py:437 歧义不产猜测语义",
+  "is_negative": true,
+  "negative_kind": "should_reject",
+  "source_ref": "人工标注-负样本-无文本层-扫描件",
+  "expected_citation": {},
+  "expected_fields": []
+}
